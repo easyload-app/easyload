@@ -9,7 +9,8 @@
 - `scripts/release-manifest.mjs` — `latest.json` для выпуска.
 - `src/preload/preload.js` — мост `window.easyload`.
 - `src/renderer/` — `index.html`, `styles.css`, `app.js` (перенесено из `ui.html` 2.0).
-- `assets/` — временные иконки из 2.0.
+- `assets/icon/` — логотип и значки (в сборку идут `icon.png`, `icon.ico`, `icon.icns`).
+- `electron-builder.yml`, `build/installer.nsh`, `scripts/ci/`, `.github/workflows/build.yml` — см. «Сборка и выпуск».
 - `test/` — `node --test`. `fake-ytdlp.js` — поддельный yt-dlp для тестов очереди; `real-ytdlp.test.js` идёт, только если есть `python3 -m yt_dlp` и ffmpeg.
 
 ## Движок загрузки
@@ -36,6 +37,20 @@
 - Mac: `EasyLoad-mac.zip` (`.app`, упакованная `ditto -c -k --keepParent`) распаковывается `ditto -x -k`; `/bin/sh update/apply.sh pid новая.app старая.app 1` ждёт выхода, меняет `.app`, при неудаче возвращает старую, снимает карантин, запускает. Не обновляется, если программа запущена с диска `/Volumes/` или из AppTranslocation (подсказка перенести в «Программы») или папка недоступна для записи (только журнал).
 - Когда: при запуске — с окном прогресса и перезапуском, если нет загрузок (при первом запуске — без окна). Каждые 6 ч — в фоне; ставится, когда нет загрузок и 10 минут не было действий (`analyze`, `details`, `download`, `job`). Не успело — ставится при выходе без перезапуска.
 - Не из сборки обновление выключено. `EASYLOAD_UPDATE_GITHUB=http://адрес` — проверка на поддельном выпуске: всё, кроме установки (на Linux ведёт себя как Windows).
+
+## Сборка и выпуск
+- `npm run dist:win` → `dist/EasyLoad-Setup.exe` (только на Windows: на Linux нужен wine). `npm run dist:mac` → `dist/EasyLoad.dmg` и `EasyLoad-mac.zip` (только на Mac).
+- Windows: NSIS `oneClick`, для одного пользователя, без UAC, в `%LOCALAPPDATA%\Programs\EasyLoad`. Ярлыки на рабочем столе и в «Пуске». Размер около 100 МБ.
+- Mac: универсальная сборка (arm64 и x64), подпись ad-hoc (`identity: "-"`, `hardenedRuntime: false`). Размер около 220 МБ. `appId` — `app.easyload.desktop`, как в 2.0.
+- `build/installer.nsh`: убирает файлы и ключ реестра 2.0, не запуская её деинсталлятор (тот в тихом режиме удаляет настройки); при удалении спрашивает про настройки, кроме `/S` и обновления.
+- CI (`build.yml`) идёт при пуше в `main`, кроме правок только в `dev/`, `docs/`, `legacy/`, `*.md`. Две системы: тесты, сборка, `scripts/ci/windows.mjs` и `mac.mjs`.
+- Проверки в CI: настоящая программа (окно, компоненты, MP3 в папку с кириллицей), установка поверх поддельной 2.0, настоящее обновление на сборку 99.0.0 через поддельный выпуск на localhost.
+- Выпуск: поставить в `package.json` версию без суффикса (и в `package-lock.json`: `npm version 3.0.0 --no-git-tag-version`) и отправить в `main`. Задание `release` соберёт `latest.json` и опубликует `v<версия>`, если его ещё нет. Тег руками не нужен.
+- Пробные сборки: страница прогона в Actions → Artifacts (нужен вход в GitHub). Они обновятся сами, когда выйдет 3.0.0.
+
+### Как Claude читает результаты CI
+- Шаги: `gh api repos/easyload-app/easyload/actions/runs/<id>/jobs`. Итоги проверок: `.../check-runs/<job id>/annotations`. Журнал: `.../actions/jobs/<job id>/logs`.
+- Артефакты из среды Claude не скачиваются (их хранилище не в списке разрешённых адресов).
 
 ## Связь окна и программы
 Сервера, порта и токена нет. Окно вызывает `window.easyload.*`, каждый вызов идёт по каналу `el:*`.
@@ -69,3 +84,4 @@
 - Python 3.12 из python-build-standalone со своим сервером `ThreadingHTTPServer`. yt-dlp подключается как библиотека из zipapp `.pyz`.
 - Windows: установщик NSIS в `%LOCALAPPDATA%\Programs\EasyLoad`, ярлык запускает `pythonw.exe app\easyload.py`.
 - Mac: `EasyLoad.app` с универсальным python3.12. `sitecustomize.py` запускает сервер отдельным процессом и сразу завершается.
+- Проверка «программа запущена» у electron-builder не видит процесс, если он один: `.Count` одиночного объекта в Windows PowerShell 5.1 пуст. Поэтому 2.0 закрывает `installer.nsh`.
