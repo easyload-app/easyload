@@ -3,12 +3,12 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { app, BrowserWindow, Menu, nativeTheme, screen } = require('electron');
+const { app, BrowserWindow, Menu, dialog, nativeTheme, screen } = require('electron');
 
 const { dataDir } = require('./paths');
 const { createLog } = require('./log');
 const { createSettings } = require('./settings');
-const { createEngine } = require('./engine-stub');
+const { createEngine } = require('./engine');
 const { registerIpc } = require('./ipc');
 
 const DATA = dataDir({ platform: process.platform, env: process.env, home: os.homedir() });
@@ -23,6 +23,32 @@ fs.mkdirSync(SHELL_DATA, { recursive: true });
 app.setPath('userData', SHELL_DATA);
 
 let win = null;
+let engine = null;
+let closeConfirmed = false;
+
+// Для проверок без настоящих компонентов: EASYLOAD_DEV_YTDLP='["python3","-m","yt_dlp"]'
+function devOverride() {
+  const v = process.env.EASYLOAD_DEV_YTDLP;
+  if (!v) return null;
+  try { return { ytdlp: JSON.parse(v) }; } catch { return { ytdlp: [v] }; }
+}
+
+// Закрытие окна во время загрузок: спросить. Так же и для ⌘Q на Mac — он тоже закрывает окно.
+function confirmClose(e) {
+  if (closeConfirmed || !engine || !engine.busy()) return;
+  e.preventDefault();
+  const choice = dialog.showMessageBoxSync(win, {
+    type: 'question',
+    buttons: ['Закрыть', 'Не закрывать'],
+    defaultId: 1,
+    cancelId: 1,
+    title: 'EasyLoad',
+    message: 'Идут загрузки. Закрыть EasyLoad и прервать их?',
+  });
+  if (choice !== 0) return;
+  closeConfirmed = true;
+  app.quit();
+}
 
 function createWindow() {
   const area = screen.getPrimaryDisplay().workAreaSize;
@@ -47,6 +73,7 @@ function createWindow() {
   win.webContents.on('will-navigate', (e) => e.preventDefault());
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.once('ready-to-show', () => win.show());
+  win.on('close', confirmClose);
   win.on('closed', () => { win = null; });
   win.loadFile(PAGE);
 }
@@ -92,9 +119,12 @@ if (!app.requestSingleInstanceLock()) {
   app.whenReady().then(() => {
     const log = createLog(DATA);
     log(`start v${app.getVersion()} ${process.platform}-${process.arch} electron ${process.versions.electron}`);
+    const settings = createSettings({ dir: DATA, home: os.homedir() });
+    engine = createEngine({ dataDir: DATA, settings, log, override: devOverride(), userAgent: `EasyLoad/${app.getVersion()}` });
+    engine.start();
     registerIpc({
-      settings: createSettings({ dir: DATA, home: os.homedir() }),
-      engine: createEngine(),
+      settings,
+      engine,
       log,
       appVersion: app.getVersion(),
       pageUrl: pathToFileURL(PAGE).href,
@@ -104,4 +134,6 @@ if (!app.requestSingleInstanceLock()) {
   });
 
   app.on('window-all-closed', () => app.quit());
+  // недокачанное не оставляем, процессы yt-dlp и ffmpeg завершаем вместе с программой
+  app.on('will-quit', () => { if (engine) engine.shutdown(); });
 }

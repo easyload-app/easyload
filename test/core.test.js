@@ -6,7 +6,6 @@ const os = require('node:os');
 const path = require('node:path');
 const { dataDir } = require('../src/main/paths');
 const { createSettings } = require('../src/main/settings');
-const { createEngine } = require('../src/main/engine-stub');
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'easyload-'));
 
@@ -54,10 +53,4 @@ test('неподходящая папка не меняет настройки',
   assert.strictEqual(settings.save({ folder: '' }).ok, false);
   assert.strictEqual(settings.save({ folder: path.join(home, 'file', 'x') }).ok, false);
   assert.deepStrictEqual(settings.get(), before);
-});
-
-test('заглушка отличает ссылку от текста', () => {
-  const engine = createEngine();
-  assert.strictEqual(engine.analyze('привет').kind, 'invalid');
-  assert.strictEqual(engine.analyze('https://youtu.be/abcdefghijk').video_status, 'error');
 });
