@@ -1,0 +1,54 @@
+# Сборка установщиков. Устройство и причины: dev/ARCHITECTURE.md, «Сборка и выпуск».
+appId: app.easyload.desktop
+productName: EasyLoad
+copyright: EasyLoad, GPL-3.0
+directories:
+  output: dist
+  buildResources: build
+files:
+  - src/**
+  - assets/icon/icon.png
+  - assets/icon/icon.ico
+  - package.json
+  - LICENSE
+extraMetadata:
+  # так папка установки на Windows называется EasyLoad, как в 2.0, а не easyload
+  name: EasyLoad
+electronLanguages: [ru, en, en-US]
+publish: null
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: assets/icon/icon.ico
+
+nsis:
+  # без вопросов и без прав администратора; понимает /S --updated --force-run (src/main/updater.js)
+  oneClick: true
+  perMachine: false
+  language: "1049"
+  installerLanguages: [ru_RU]
+  artifactName: EasyLoad-Setup.${ext}
+  shortcutName: EasyLoad
+  include: build/installer.nsh
+  differentialPackage: false
+
+mac:
+  target:
+    - target: dmg
+      arch: [universal]
+  icon: assets/icon/icon.icns
+  category: public.app-category.utilities
+  # подпись «для себя»: без неё программа не запустится на Apple Silicon.
+  # hardenedRuntime с такой подписью не даёт загрузить фреймворки Electron.
+  identity: "-"
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  notarize: false
+
+dmg:
+  artifactName: EasyLoad.dmg
+  title: EasyLoad
+  sign: false
+  writeUpdateInfo: false

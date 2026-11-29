@@ -1,0 +1,107 @@
+# Сборка установщиков, проверки на настоящих Windows и Mac, выпуск.
+# Выпуск создаётся сам, когда в package.json стоит версия без суффикса (3.0.0, а не 3.0.0-dev)
+# и выпуска v<версия> ещё нет. Подробнее: dev/ARCHITECTURE.md, «Сборка и выпуск».
+name: build
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['dev/**', 'docs/**', 'legacy/**', '*.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_VERSION: 99.0.0   # вторая сборка, только чтобы проверить настоящее обновление
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - name: Установщик
+        run: npm run dist:win
+      - name: Сборка новее для проверки обновления
+        shell: bash
+        run: npx electron-builder --win -c.extraMetadata.version=$NEXT_VERSION -c.directories.output=dist-next
+      - name: Проверки на Windows
+        shell: bash
+        run: node scripts/ci/windows.mjs dist/EasyLoad-Setup.exe dist-next "$NEXT_VERSION"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EasyLoad-Windows
+          path: dist/EasyLoad-Setup.exe
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: window-windows, path: window-windows.png, if-no-files-found: ignore }
+
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - name: EasyLoad.dmg и EasyLoad-mac.zip
+        run: npm run dist:mac
+      - name: Сборка новее для проверки обновления
+        run: |
+          npx electron-builder --mac dir -c.extraMetadata.version=$NEXT_VERSION -c.directories.output=dist-next
+          ditto -c -k --keepParent dist-next/mac-universal/EasyLoad.app dist-next/EasyLoad-mac.zip
+      - name: Проверки на Mac
+        run: node scripts/ci/mac.mjs dist/EasyLoad.dmg dist-next "$NEXT_VERSION"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EasyLoad-Mac
+          path: |
+            dist/EasyLoad.dmg
+            dist/EasyLoad-mac.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: window-mac, path: window-mac.png, if-no-files-found: ignore }
+
+  release:
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { pattern: EasyLoad-*, path: out, merge-multiple: true }
+      - name: latest.json
+        run: node scripts/release-manifest.mjs out
+      - name: Выпуск
+        run: |
+          version=$(node -p "require('./package.json').version")
+          ls -l out
+          case "$version" in
+            *-*) echo "::notice title=Выпуск::Версия $version — пробная, выпуск не создаётся. latest.json собран."; exit 0 ;;
+          esac
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "::notice title=Выпуск::v$version уже выпущен, ничего не делаю."
+            exit 0
+          fi
+          # сначала черновик со всеми файлами, потом публикация: программа не увидит выпуск без latest.json
+          gh release create "v$version" --draft --target "$GITHUB_SHA" --title "EasyLoad $version" --notes "" \
+            out/EasyLoad-Setup.exe out/EasyLoad.dmg out/EasyLoad-mac.zip out/latest.json
+          gh release edit "v$version" --draft=false --latest
+          echo "::notice title=Выпуск::Опубликован v$version"

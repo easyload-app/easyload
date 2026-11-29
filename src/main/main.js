@@ -22,6 +22,8 @@ const ICON = path.join(__dirname, '..', '..', 'assets', 'icon', process.platform
 const SHELL_DATA = path.join(DATA, 'electron');
 fs.mkdirSync(SHELL_DATA, { recursive: true });
 app.setPath('userData', SHELL_DATA);
+// тот же идентификатор, что у ярлыков установщика: один значок на панели задач
+if (process.platform === 'win32') app.setAppUserModelId('app.easyload.desktop');
 
 let win = null;
 let engine = null;
