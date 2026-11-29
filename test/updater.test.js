@@ -53,7 +53,8 @@ test('версии: сравнение и выбор файла', () => {
   assert.strictEqual(pickFile(man, 'darwin', 'arm64').name, 'EasyLoad-mac.zip');
   assert.strictEqual(pickFile(man, 'linux', 'x64'), null);
   assert.strictEqual(pickFile({ files: { mac: { ...man.files.mac, name: '../x.zip' } } }, 'darwin', 'x64'), null);
-  assert.strictEqual(macBundle('/Applications/EasyLoad.app/Contents/MacOS/EasyLoad'), '/Applications/EasyLoad.app');
+  // путь Mac проверяется не на Windows: там path.resolve добавил бы букву диска
+  if (process.platform !== 'win32') assert.strictEqual(macBundle('/Applications/EasyLoad.app/Contents/MacOS/EasyLoad'), '/Applications/EasyLoad.app');
   assert.strictEqual(macBundle('/usr/bin/electron'), null);
 });
 

@@ -24,8 +24,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm test
@@ -33,16 +33,16 @@ jobs:
         run: npm run dist:win
       - name: Сборка новее для проверки обновления
         shell: bash
-        run: npx electron-builder --win -c.extraMetadata.version=$NEXT_VERSION -c.directories.output=dist-next
+        run: npx electron-builder --win --publish never -c.extraMetadata.version=$NEXT_VERSION -c.directories.output=dist-next
       - name: Проверки на Windows
         shell: bash
         run: node scripts/ci/windows.mjs dist/EasyLoad-Setup.exe dist-next "$NEXT_VERSION"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: EasyLoad-Windows
           path: dist/EasyLoad-Setup.exe
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with: { name: window-windows, path: window-windows.png, if-no-files-found: ignore }
 
@@ -50,8 +50,8 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm test
@@ -59,18 +59,18 @@ jobs:
         run: npm run dist:mac
       - name: Сборка новее для проверки обновления
         run: |
-          npx electron-builder --mac dir -c.extraMetadata.version=$NEXT_VERSION -c.directories.output=dist-next
+          npx electron-builder --mac dir --universal --publish never -c.extraMetadata.version=$NEXT_VERSION -c.directories.output=dist-next
           ditto -c -k --keepParent dist-next/mac-universal/EasyLoad.app dist-next/EasyLoad-mac.zip
       - name: Проверки на Mac
         run: node scripts/ci/mac.mjs dist/EasyLoad.dmg dist-next "$NEXT_VERSION"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: EasyLoad-Mac
           path: |
             dist/EasyLoad.dmg
             dist/EasyLoad-mac.zip
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with: { name: window-mac, path: window-mac.png, if-no-files-found: ignore }
 
@@ -82,10 +82,10 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with: { pattern: EasyLoad-*, path: out, merge-multiple: true }
       - name: latest.json
         run: node scripts/release-manifest.mjs out

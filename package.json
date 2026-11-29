@@ -4,13 +4,14 @@
   "version": "3.0.0-dev",
   "description": "Простая программа для скачивания видео и музыки",
   "license": "GPL-3.0-only",
+  "author": "EasyLoad",
   "main": "src/main/main.js",
   "private": true,
   "scripts": {
     "start": "electron .",
     "test": "node --test test/*.test.js && node scripts/check-docs.mjs",
-    "dist:win": "electron-builder --win",
-    "dist:mac": "electron-builder --mac && ditto -c -k --keepParent dist/mac-universal/EasyLoad.app dist/EasyLoad-mac.zip"
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never && ditto -c -k --keepParent dist/mac-universal/EasyLoad.app dist/EasyLoad-mac.zip"
   },
   "devDependencies": {
     "electron": "45.5.0",
