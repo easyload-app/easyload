@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EasyLoad — анимация логотипа</title><style>
+:root{color-scheme:light dark}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f4f5;color:#1b1b1f}
+@media (prefers-color-scheme:dark){body{background:#151518;color:#e9e9ee}.card{background:#212126!important}.small{background:#2a2a30!important}}
+header{padding:28px 28px 8px;max-width:1100px;margin:auto}h1{font-size:24px;margin:0 0 6px}header p{margin:0;opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;padding:20px 28px 40px;max-width:1100px;margin:auto}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 1px 3px #0001}
+.card h2{font-size:17px;margin:12px 0 4px}.card p{margin:4px 0;font-size:14px}.where{opacity:.7}
+.big{width:200px;height:200px;display:block;margin:auto}
+.small{display:flex;gap:16px;align-items:center;justify-content:center;background:#202020;border-radius:10px;padding:8px;margin-top:12px}
+.small svg{width:32px;height:32px}.small svg.s16{width:16px;height:16px}
+.ic *{transform-box:fill-box}
+/* m1 */
+#m1 .plate,.p1 .plate{animation:float 1.6s ease-in-out infinite}
+#m1 .shd,.p1 .shd{animation:shd 1.6s ease-in-out infinite;transform-origin:center}
+#m1 .ln path,.p1 .ln path{animation:streak .8s ease-in-out infinite;transform-origin:right center}
+#m1 .l2,.p1 .l2{animation-delay:.15s!important}#m1 .l3,.p1 .l3{animation-delay:.3s!important}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-34px)}}
+@keyframes shd{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.8);opacity:.6}}
+@keyframes streak{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.45);opacity:.55}}
+/* m2 */
+#m2 .tri,.p2 .tri{animation:nod 1.4s cubic-bezier(.5,0,.3,1) infinite;transform-origin:center}
+@keyframes nod{0%,100%{transform:rotate(0)}45%{transform:rotate(27deg) translateY(14px)}60%{transform:rotate(27deg) translateY(14px)}}
+/* m3 */
+.fill{transform-origin:top;transform:scaleY(var(--p,0))}
+/* m4 */
+#m4 .plate,.p4 .plate{animation:fly 3s cubic-bezier(.2,.8,.2,1) infinite}
+#m4 .shd,.p4 .shd{animation:land 3s ease-out infinite;transform-origin:center}
+#m4 .tri,.p4 .tri{animation:turn 3s ease-out infinite;transform-origin:center}
+#m4 .ln,.p4 .ln{animation:lnfade 3s ease-out infinite}
+@keyframes fly{0%{transform:translate(-700px,-120px)}35%,100%{transform:translate(0,0)}}
+@keyframes land{0%,30%{opacity:0;transform:scaleX(.3)}45%,100%{opacity:1;transform:scaleX(1)}}
+@keyframes turn{0%,40%{transform:rotate(-18deg)}60%,100%{transform:rotate(0)}}
+@keyframes lnfade{0%,30%{opacity:1}55%,100%{opacity:1}}
+/* m5 */
+#m5 .tri,.p5 .tri{animation:dive 2.2s ease-in-out infinite;transform-origin:center}
+#m5 .plate,.p5 .plate{animation:bounce 2.2s ease-out infinite;transform-origin:center bottom}
+@keyframes dive{0%,20%{transform:none}35%{transform:rotate(27deg) translateY(60px);opacity:0}36%{transform:translateY(-80px);opacity:0}55%,100%{transform:none;opacity:1}}
+@keyframes bounce{0%,50%{transform:none}58%{transform:scale(1.06,.94)}66%{transform:scale(.98,1.03)}74%,100%{transform:none}}
+/* m6 */
+#m6 .plate,.p6 .plate{animation:rest 3s ease-in-out infinite alternate}
+#m6 .plate rect,.p6 .plate rect{animation:grey 3s ease-in-out infinite alternate}
+#m6 .ln,.p6 .ln{animation:lnoff 3s ease-in-out infinite alternate}
+#m6 .tri,.p6 .tri{animation:straight 3s ease-in-out infinite alternate;transform-origin:center}
+#m6 .shd,.p6 .shd{animation:shdup 3s ease-in-out infinite alternate;transform-origin:center}
+@keyframes rest{0%,20%{transform:none}80%,100%{transform:translateY(40px)}}
+@keyframes grey{0%,20%{fill:#FF0033}80%,100%{fill:#8E8E96}}
+@keyframes lnoff{0%,20%{opacity:1}80%,100%{opacity:.25}}
+@keyframes straight{0%,20%{transform:none}80%,100%{transform:rotate(-18deg)}}
+@keyframes shdup{0%,20%{transform:none}80%,100%{transform:scaleX(1.12)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.ctrl{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:8px;font-size:13px}
+</style></head><body><header><h1>EasyLoad — анимация логотипа</h1><p>Знак E1, «L» под 18°. Шесть вариантов движения и где каждый нужен. Внизу каждой карточки — так значок выглядит в 32 и 16 px на тёмной панели.</p></header><div class="grid"><div class="card"><svg viewBox="0 0 1024 1024" class="ic" id="m1">
+<defs><radialGradient id="shm1"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm1"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm1)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg><h2>1. Полёт</h2><p>Плашка парит, линии «E» бегут, как след скорости. Тень дышит вместе с плашкой.</p><p class="where"><b>Где:</b> Идёт загрузка, процент неизвестен (распознавание ссылки, подготовка).</p><div class="small"><svg viewBox="0 0 1024 1024" class="ic p1">
+<defs><radialGradient id="shm1a"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm1a"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm1a)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg><svg viewBox="0 0 1024 1024" class="s16 ic p1">
+<defs><radialGradient id="shm1b"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm1b"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm1b)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg></div></div><div class="card"><svg viewBox="0 0 1024 1024" class="ic" id="m2">
+<defs><radialGradient id="shm2"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm2"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm2)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg><h2>2. Кивок</h2><p>Треугольник-«L» наклоняется вниз до 45° и возвращается к 18°: «кладу файл к вам».</p><p class="where"><b>Где:</b> Идёт загрузка, повтор каждые 1,4 с. Спокойнее «Полёта».</p><div class="small"><svg viewBox="0 0 1024 1024" class="ic p2">
+<defs><radialGradient id="shm2a"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm2a"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm2a)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg><svg viewBox="0 0 1024 1024" class="s16 ic p2">
+<defs><radialGradient id="shm2b"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm2b"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm2b)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg></div></div><div class="card"><svg viewBox="0 0 1024 1024" class="ic" id="m3">
+<defs><radialGradient id="shm3"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm3"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm3)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/><g clip-path="url(#cpm3)"><rect class="fill" x="170" y="230" width="740" height="480" fill="#B80024"/></g>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg><h2>3. Заполнение</h2><p>Плашка темнеет сверху вниз по проценту. Знак не двигается, меняется только цвет.</p><p class="where"><b>Где:</b> Загрузка с процентами: заголовок окна, карточка в «Загрузках».</p><div class="small"><svg viewBox="0 0 1024 1024" class="ic p3">
+<defs><radialGradient id="shm3a"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm3a"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm3a)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/><g clip-path="url(#cpm3a)"><rect class="fill" x="170" y="230" width="740" height="480" fill="#B80024"/></g>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg><svg viewBox="0 0 1024 1024" class="s16 ic p3">
+<defs><radialGradient id="shm3b"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm3b"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm3b)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/><g clip-path="url(#cpm3b)"><rect class="fill" x="170" y="230" width="740" height="480" fill="#B80024"/></g>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg></div><div class="ctrl">Процент: <input type="range" min="0" max="100" value="0" id="rng"> <span id="pv">авто</span></div></div><div class="card"><svg viewBox="0 0 1024 1024" class="ic" id="m4">
+<defs><radialGradient id="shm4"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm4"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm4)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg><h2>4. Прилёт</h2><p>Плашка влетает слева, приземляется, появляется тень, «L» поворачивается с 0° на 18°.</p><p class="where"><b>Где:</b> Запуск программы (заставка 1 с), первый показ окна.</p><div class="small"><svg viewBox="0 0 1024 1024" class="ic p4">
+<defs><radialGradient id="shm4a"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm4a"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm4a)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg><svg viewBox="0 0 1024 1024" class="s16 ic p4">
+<defs><radialGradient id="shm4b"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm4b"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm4b)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg></div></div><div class="card"><svg viewBox="0 0 1024 1024" class="ic" id="m5">
+<defs><radialGradient id="shm5"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm5"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm5)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg><h2>5. Готово</h2><p>Треугольник «ныряет» вниз, плашка коротко пружинит. Один раз.</p><p class="where"><b>Где:</b> Файл скачан: в уведомлении и карточке загрузки.</p><div class="small"><svg viewBox="0 0 1024 1024" class="ic p5">
+<defs><radialGradient id="shm5a"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm5a"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm5a)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg><svg viewBox="0 0 1024 1024" class="s16 ic p5">
+<defs><radialGradient id="shm5b"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm5b"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm5b)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg></div></div><div class="card"><svg viewBox="0 0 1024 1024" class="ic" id="m6">
+<defs><radialGradient id="shm6"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm6"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm6)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg><h2>6. Пауза</h2><p>Линии гаснут, плашка опускается и становится серой, «L» выпрямляется до 0°.</p><p class="where"><b>Где:</b> Пауза при ограничении YouTube, ошибка, нет интернета.</p><div class="small"><svg viewBox="0 0 1024 1024" class="ic p6">
+<defs><radialGradient id="shm6a"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm6a"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm6a)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg><svg viewBox="0 0 1024 1024" class="s16 ic p6">
+<defs><radialGradient id="shm6b"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="cpm6b"><rect x="170" y="230" width="740" height="480" rx="154"/></clipPath></defs>
+<rect width="1024" height="1024" rx="230" fill="#fff"/><rect x="6" y="6" width="1012" height="1012" rx="226" fill="none" stroke="#e4e4e4" stroke-width="12"/>
+<ellipse class="shd" cx="540" cy="830" rx="290" ry="42" fill="url(#shm6b)"/>
+<g class="plate"><g transform="translate(40 0) skewX(-10)">
+<rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/>
+<g stroke="#fff" stroke-width="56" stroke-linecap="round" class="ln"><path class="l1" d="M290 370H440"/><path class="l2" d="M290 470H400"/><path class="l3" d="M290 570H440"/></g>
+<path class="tri" d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+</g></g></svg></div></div></div><script>
+let p=0,auto=true;const r=document.getElementById('rng'),pv=document.getElementById('pv');
+function setp(v){document.querySelectorAll('.fill').forEach(e=>e.style.setProperty('--p',v/100));}
+r.addEventListener('input',()=>{auto=false;pv.textContent=r.value+'%';setp(r.value)});
+setInterval(()=>{if(!auto)return;p=(p+1)%121;const v=Math.min(p,100);r.value=v;pv.textContent='авто';setp(v)},40);
+</script></body></html>
