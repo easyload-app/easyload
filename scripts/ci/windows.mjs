@@ -65,7 +65,7 @@ await run('Windows', () => [path.join(DEFAULT_DATA, 'log.txt'), path.join(CYR_DA
   const exe = path.join(DEFAULT_DIR, 'EasyLoad.exe');
   assert.ok(fs.existsSync(exe), `нет ${exe}`);
   for (const n of ['app', 'python', 'EasyLoad.ico', 'Uninstall.exe']) {
-    assert.ok(!fs.existsSync(path.join(DEFAULT_DIR, n)), `остался файл 2.0: ${n}`);
+    assert.ok(!fs.existsSync(path.join(DEFAULT_DIR, n)), `остался файл 2.0: ${n} (запущенная 2.0 закрыта: ${oldGone})`);
   }
   assert.ok(!regExists(OLD_KEY), 'остался ключ реестра 2.0');
   await waitFor('закрытие запущенной 2.0', () => oldGone, 10_000);
