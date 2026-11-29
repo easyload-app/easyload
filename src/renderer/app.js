@@ -541,6 +541,16 @@ function renderEngine() {
   const e = S.engine, st = S.settings;
   if (!e || !st) return;
   if (!st.welcomed) return renderWelcome();
+  const u = S.update;
+  if (u && u.blocked === 'location' && !S.blockedShown) {
+    S.blockedShown = true;
+    toast('Чтобы EasyLoad обновлялся сам, перенесите его в папку «Программы».', 10000);
+  }
+  if (u && u.show) {
+    const m = showModal('app', `<div class="upd"><h3>Обновляем EasyLoad</h3><p id="aX"></p><div class="bar"><i id="aB"></i></div><div class="stats num"><span id="aS"></span><span id="aE"></span></div></div>`);
+    return updApp(m);
+  }
+  if (modalKind === 'app') closeModal('app');
   const firstRun = !st.versions || !st.versions.ytdlp;
   if (e.state === 'updating' || (e.state === 'checking' && firstRun)) {
     const m = showModal('upd', `<div class="upd"><h3 id="uT"></h3><p id="uX"></p><div class="bar"><i id="uB"></i></div><div class="stats num"><span id="uS"></span><span id="uE"></span></div></div>`);
@@ -564,6 +574,18 @@ function updEngine(root) {
   b.style.width = pct.toFixed(1) + '%';
   $('#uS', root).textContent = e.total ? `${fmtSize(e.done)} из ${fmtSize(e.total)}` : '';
   $('#uE', root).textContent = e.eta != null && e.total && e.done < e.total ? 'осталось ' + fmtEta(e.eta) : '';
+}
+
+// обновление самой программы: прогресс, затем установка и перезапуск
+function updApp(root) {
+  const u = S.update, inst = u.state !== 'downloading';
+  $('#aX', root).textContent = inst ? 'Устанавливаем… EasyLoad сейчас откроется снова.'
+    : `Вышла версия ${u.version}. Подождите немного — программа перезапустится сама.`;
+  const b = $('#aB', root);
+  b.parentNode.classList.toggle('ind', inst || !u.total);
+  b.style.width = (u.total ? 100 * u.done / u.total : 0).toFixed(1) + '%';
+  $('#aS', root).textContent = !inst && u.total ? `${fmtSize(u.done)} из ${fmtSize(u.total)}` : '';
+  $('#aE', root).textContent = !inst && u.eta != null && u.done < u.total ? 'осталось ' + fmtEta(u.eta) : '';
 }
 
 function renderWelcome() {
@@ -638,9 +660,9 @@ function openSettings() {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalKind === 'settings') closeModal('settings'); });
 
 let toastTimer;
-function toast(text) {
+function toast(text, ms = 4000) {
   let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
-  t.textContent = text; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 4000);
+  t.textContent = text; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), ms);
 }
 
 // ---------- опрос программы ----------
@@ -650,13 +672,13 @@ function busy() {
   return (S.a && (S.a.video_status === 'loading' || S.a.playlist_status === 'loading' ||
           (S.ui && S.ui.perItem && S.a.playlist && S.a.playlist.entries.some(x => S.ui.detailsAsked.has(x.i) && !x.qs)))) ||
     S.jobs.some(j => j.items.some(it => ACTIVE.includes(it.state) || it.state === 'queued')) ||
-    (e && e.state !== 'ready');
+    (e && e.state !== 'ready') || Boolean(S.update && S.update.show);
 }
 function schedule(ms) { clearTimeout(pollTimer); pollTimer = setTimeout(poll, ms); }
 async function poll() {
   try {
     const s = await bridge.state(S.aid);
-    S.engine = s.engine; S.jobs = s.jobs;
+    S.engine = s.engine; S.jobs = s.jobs; S.update = s.update;
     if (s.analysis && s.analysis.id === S.aid) S.a = s.analysis;
     if (s.engine.state === 'ready' && S.settings && (!S.settings.versions || S.settings.versions.ytdlp !== s.engine.version) && s.engine.version) {
       S.settings = await bridge.getSettings();

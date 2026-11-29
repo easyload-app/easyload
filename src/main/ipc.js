@@ -5,7 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { ipcMain, dialog, shell, clipboard, BrowserWindow } = require('electron');
 
-function registerIpc({ settings, engine, log, appVersion, pageUrl }) {
+function registerIpc({ settings, engine, updater = null, activity = {}, log, appVersion, pageUrl }) {
   function handle(channel, fn) {
     ipcMain.handle(`el:${channel}`, (event, ...args) => {
       // отвечаем только своей странице
@@ -23,12 +23,14 @@ function registerIpc({ settings, engine, log, appVersion, pageUrl }) {
     return r.ok ? { ok: true, settings: view() } : r;
   });
 
-  handle('analyze', (_e, url) => engine.analyze(url));
-  handle('details', (_e, body) => engine.details(body));
-  handle('download', (_e, body) => engine.download(body));
-  handle('job', (_e, action, id) => engine.jobAction(action, id));
+  // действия пользователя: пока они идут, программа не перезапускается для обновления
+  const touch = (fn) => (...args) => { activity.t = Date.now(); return fn(...args); };
+  handle('analyze', touch((_e, url) => engine.analyze(url)));
+  handle('details', touch((_e, body) => engine.details(body)));
+  handle('download', touch((_e, body) => engine.download(body)));
+  handle('job', touch((_e, action, id) => engine.jobAction(action, id)));
   handle('engine:retry', () => engine.retry());
-  handle('state', (_e, analysisId) => engine.state(analysisId));
+  handle('state', (_e, analysisId) => ({ ...engine.state(analysisId), update: updater ? updater.state() : null }));
 
   handle('clipboard:read', () => clipboard.readText());
 

@@ -10,6 +10,7 @@ const { createLog } = require('./log');
 const { createSettings } = require('./settings');
 const { createEngine } = require('./engine');
 const { registerIpc } = require('./ipc');
+const { createUpdater, macBundle } = require('./updater');
 
 const DATA = dataDir({ platform: process.platform, env: process.env, home: os.homedir() });
 const PAGE = path.join(__dirname, '..', 'renderer', 'index.html');
@@ -24,6 +25,8 @@ app.setPath('userData', SHELL_DATA);
 
 let win = null;
 let engine = null;
+let updater = null;
+const activity = { t: 0 };   // когда пользователь последний раз что-то делал — для обновления в покое
 let closeConfirmed = false;
 
 // Для проверок без настоящих компонентов: EASYLOAD_DEV_YTDLP='["python3","-m","yt_dlp"]'
@@ -122,9 +125,30 @@ if (!app.requestSingleInstanceLock()) {
     const settings = createSettings({ dir: DATA, home: os.homedir() });
     engine = createEngine({ dataDir: DATA, settings, log, override: devOverride(), userAgent: `EasyLoad/${app.getVersion()}` });
     engine.start();
+    // Обновление программы. Не из сборки — только для проверки на поддельном выпуске
+    // (EASYLOAD_UPDATE_GITHUB=адрес) и без установки: иначе заменился бы Electron из node_modules.
+    const updGithub = process.env.EASYLOAD_UPDATE_GITHUB;
+    updater = createUpdater({
+      version: app.getVersion(),
+      dir: DATA,
+      // проверка на Linux идёт как на Windows: установка всё равно не запускается
+      platform: !app.isPackaged && process.platform === 'linux' ? 'win32' : process.platform,
+      log,
+      userAgent: `EasyLoad/${app.getVersion()}`,
+      github: updGithub || undefined,
+      appPath: process.platform === 'darwin' ? macBundle(process.execPath) : process.execPath,
+      isBusy: () => engine.busy(),
+      lastActivity: () => activity.t,
+      quit: () => app.quit(),
+      dryRun: !app.isPackaged,
+    });
+    // при первом запуске окно обновления не показываем: сначала приветствие
+    if (app.isPackaged || updGithub) updater.start({ show: Boolean(settings.get().welcomed) });
     registerIpc({
       settings,
       engine,
+      updater,
+      activity,
       log,
       appVersion: app.getVersion(),
       pageUrl: pathToFileURL(PAGE).href,
@@ -135,5 +159,9 @@ if (!app.requestSingleInstanceLock()) {
 
   app.on('window-all-closed', () => app.quit());
   // недокачанное не оставляем, процессы yt-dlp и ffmpeg завершаем вместе с программой
-  app.on('will-quit', () => { if (engine) engine.shutdown(); });
+  // скачанное обновление ставится при выходе, если не успело поставиться раньше
+  app.on('will-quit', () => {
+    if (engine) engine.shutdown();
+    if (updater) updater.onQuit();
+  });
 }

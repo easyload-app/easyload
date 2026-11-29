@@ -5,6 +5,8 @@
 - `src/main/ipc.js` — обработчики всех запросов окна.
 - `src/main/settings.js`, `paths.js`, `log.js` — настройки, папка данных, журнал; без Electron, покрыты тестами.
 - `src/main/engine/` — движок, см. «Движок загрузки».
+- `src/main/updater.js` — обновление самой программы, см. «Обновление программы». Без Electron, тесты `test/updater.test.js`.
+- `scripts/release-manifest.mjs` — `latest.json` для выпуска.
 - `src/preload/preload.js` — мост `window.easyload`.
 - `src/renderer/` — `index.html`, `styles.css`, `app.js` (перенесено из `ui.html` 2.0).
 - `assets/` — временные иконки из 2.0.
@@ -26,6 +28,15 @@
 - Ограничение YouTube ставит общую паузу на 10 минут. Следующий пункт очереди показывает отсчёт, повторное ограничение даёт ошибку только этому пункту.
 - `EASYLOAD_DEV_YTDLP='["python3","-m","yt_dlp"]'` — запуск без скачивания компонентов (для проверок).
 
+## Обновление программы
+- В каждом выпуске (не черновик и не pre-release, иначе `/releases/latest/` его не видит) лежит `latest.json`: `{version, files: {win-x64|mac|mac-arm64|mac-x64: {name, size, sha256}}}`. Собирает `node scripts/release-manifest.mjs <папка сборок>`, версия из `package.json`.
+- Проверка: `GET github.com/easyload-app/easyload/releases/latest/download/latest.json` (без API и его лимитов), тег — из адреса перенаправления. Версии сравниваются по semver, `3.0.0-dev` старше `3.0.0`.
+- Файл скачивается в `<данные>/update/`, сверяются размер и sha256, 3 попытки. Ошибки только в журнал, окно закрывается, программа работает дальше.
+- Windows: `EasyLoad-Setup.exe /S --updated [--force-run]` отдельным процессом, затем выход. Ключи — как у NSIS из electron-builder (так же делает electron-updater).
+- Mac: `EasyLoad-mac.zip` (`.app`, упакованная `ditto -c -k --keepParent`) распаковывается `ditto -x -k`; `/bin/sh update/apply.sh pid новая.app старая.app 1` ждёт выхода, меняет `.app`, при неудаче возвращает старую, снимает карантин, запускает. Не обновляется, если программа запущена с диска `/Volumes/` или из AppTranslocation (подсказка перенести в «Программы») или папка недоступна для записи (только журнал).
+- Когда: при запуске — с окном прогресса и перезапуском, если нет загрузок (при первом запуске — без окна). Каждые 6 ч — в фоне; ставится, когда нет загрузок и 10 минут не было действий (`analyze`, `details`, `download`, `job`). Не успело — ставится при выходе без перезапуска.
+- Не из сборки обновление выключено. `EASYLOAD_UPDATE_GITHUB=http://адрес` — проверка на поддельном выпуске: всё, кроме установки (на Linux ведёт себя как Windows).
+
 ## Связь окна и программы
 Сервера, порта и токена нет. Окно вызывает `window.easyload.*`, каждый вызов идёт по каналу `el:*`.
 Формы запросов и ответов — как у `/api/*` в `legacy/v2-python/easyload.py`.
@@ -38,7 +49,7 @@
 | `download({aid, source, folder, items})` | `/api/download` | `engine.download` |
 | `job(action, id)`: cancel, retry, remove, clear | `/api/job/*` | `engine.jobAction` |
 | `retryEngine` | `/api/engine/retry` | `engine.retry` |
-| `state(analysisId)` → `{engine, jobs, analysis}` | `/api/state` | `engine.state` |
+| `state(analysisId)` → `{engine, jobs, analysis, update}` | `/api/state` | `engine.state`, `updater.state` |
 | `pick`, `reveal`, `showLog`, `readClipboard` | `/api/pick`, `/api/reveal`, `/api/log` | `ipc.js` |
 
 `engine.versions()` → `{ytdlp: …}` попадает в настройки. Окно опрашивает `state` раз в 0,3 с при работе и 1,5 с в покое.
