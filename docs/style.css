@@ -1,0 +1,55 @@
+/* цвета и шрифт — как в окне программы (src/renderer/styles.css) */
+:root{
+  --bg:#EEF0F3; --surface:#FFFFFF; --ink:#1A1C21; --muted:#5C626E; --line:#D9DDE3;
+  --red:#DE2639; --red-hover:#C81F31; --focus:#2F6FEB;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121317; --surface:#1C1E23; --ink:#ECEDEF; --muted:#A0A5AF; --line:#2C2F36;
+    --red:#DE2639; --red-hover:#EE3A4D; --focus:#6E9BFF}
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+main{max-width:600px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+.hero{text-align:center;padding:56px 0 48px}
+.logo{display:block;width:184px;height:184px;margin:0 auto 20px;filter:drop-shadow(0 12px 28px rgba(20,22,30,.12))}
+h1{margin:0 0 12px;font-size:clamp(44px,11vw,64px);line-height:1.05;letter-spacing:-.035em;font-weight:750}
+.lead{margin:0 auto;max-width:30em;font-size:19px;text-wrap:balance}
+.note{margin:24px 0 0;font-weight:600}
+.downloads{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 24px;margin-top:32px}
+.button{display:inline-block;min-width:260px;padding:17px 32px;border-radius:14px;background:var(--red);color:#fff;
+  font-size:19px;font-weight:650;text-decoration:none}
+.button:hover{background:var(--red-hover)}
+.meta{margin:10px 0 0;color:var(--muted);font-size:15px}
+.switch{margin:18px 0 0}
+.switch button{border:0;background:none;padding:4px;font:inherit;font-size:15px;color:var(--muted);text-decoration:underline;cursor:pointer}
+.switch button:hover{color:var(--ink)}
+
+.guide{background:var(--surface);border-radius:20px;padding:26px 28px;margin-bottom:16px}
+h2{margin:0 0 16px;font-size:22px;letter-spacing:-.01em}
+ol{list-style:none;margin:0;padding:0;counter-reset:step}
+li{counter-increment:step;position:relative;padding-left:44px;margin-top:14px}
+li::before{content:counter(step);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;
+  border:2px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:650}
+.guide p{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+
+.after{padding:12px 28px;color:var(--muted);font-size:15px}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;padding:28px 24px 40px;color:var(--muted);font-size:14px}
+
+/* «Полёт»: плашка парит, линии «E» бегут, тень «дышит» (assets/icon/motion) */
+.logo .plate,.logo .shadow,.logo .lines path{transform-box:fill-box}
+.logo .plate{animation:float 1.6s ease-in-out infinite}
+.logo .shadow{transform-origin:center;animation:shadow 1.6s ease-in-out infinite}
+.logo .lines path{transform-origin:right center;animation:streak .8s ease-in-out infinite}
+.logo .lines path:nth-child(2){animation-delay:.15s}
+.logo .lines path:nth-child(3){animation-delay:.3s}
+@keyframes float{50%{transform:translateY(-34px)}}
+@keyframes shadow{50%{transform:scaleX(.8);opacity:.6}}
+@keyframes streak{50%{transform:scaleX(.45);opacity:.55}}
+@media (prefers-reduced-motion:reduce){.logo *{animation:none !important}}

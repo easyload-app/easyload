@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyLoad — скачать для Windows и macOS</title>
+<meta name="description" content="Программа для скачивания видео и музыки по ссылке. Для Windows и macOS.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="hero">
+    <svg class="logo" viewBox="0 0 1024 1024" aria-hidden="true"><defs><radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><rect width="1024" height="1024" rx="230" fill="#fff"/><ellipse class="shadow" cx="540" cy="830" rx="290" ry="42" fill="url(#sh)"/><g class="plate"><g transform="translate(40 0) skewX(-10)"><rect x="170" y="230" width="740" height="480" rx="154" fill="#FF0033"/><g class="lines" stroke="#fff" stroke-width="56" stroke-linecap="round"><path d="M290 370H440"/><path d="M290 470H400"/><path d="M290 570H440"/></g><path d="M605.2 579.4 L534.1 360.6 L785.9 520.7Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/></g></g></svg>
+    <h1>EasyLoad</h1>
+    <p class="lead">Скачивает видео и музыку по ссылке. Вставьте её и выберите: видео, только звук (MP3) или видео без звука. Можно скачать и целый плейлист.</p>
+
+    <p class="note" id="unsupported" hidden>EasyLoad работает на компьютерах с Windows и macOS. Откройте эту страницу на компьютере.</p>
+
+    <div class="downloads">
+      <div class="download" data-os="win">
+        <a class="button" href="https://github.com/easyload-app/easyload/releases/latest/download/EasyLoad-Setup.exe">Скачать для Windows</a>
+        <p class="meta">Windows 10 и 11, около 100 МБ</p>
+      </div>
+      <div class="download" data-os="mac">
+        <a class="button" href="https://github.com/easyload-app/easyload/releases/latest/download/EasyLoad.dmg">Скачать для Mac</a>
+        <p class="meta">macOS 13 и новее, около 220 МБ</p>
+      </div>
+    </div>
+    <p class="switch" id="switch" hidden><button type="button"></button></p>
+  </section>
+
+  <section class="guide" data-os="win">
+    <h2>Первый запуск на Windows</h2>
+    <ol>
+      <li>Откройте скачанный файл EasyLoad-Setup.exe.</li>
+      <li>Если появится окно «Система Windows защитила ваш компьютер», нажмите «Подробнее», затем «Выполнить в любом случае».</li>
+      <li>Программа установится и откроется сама.</li>
+    </ol>
+  </section>
+
+  <section class="guide" data-os="mac">
+    <h2>Первый запуск на Mac</h2>
+    <ol>
+      <li>Откройте скачанный файл EasyLoad.dmg и перетащите EasyLoad в папку «Программы».</li>
+      <li>Откройте EasyLoad из этой папки. macOS предупредит, что не может проверить программу. Закройте предупреждение кнопкой «Готово».</li>
+      <li>Откройте меню Apple → «Системные настройки» → «Конфиденциальность и безопасность».</li>
+      <li>Прокрутите вниз, нажмите «Всё равно открыть» и введите пароль от Mac.</li>
+    </ol>
+    <p>На macOS 13 и 14 проще: нажмите на EasyLoad, удерживая клавишу Control, выберите «Открыть» и подтвердите.</p>
+  </section>
+
+  <section class="after">
+    <p>Предупреждение при установке появляется потому, что у EasyLoad нет платной цифровой подписи.</p>
+    <p>При первом запуске программа загрузит нужные компоненты, поэтому понадобится интернет. Дальше она обновляется сама.</p>
+    <p>Уже пользуетесь версией 2.0? Установите новую так же, настройки сохранятся.</p>
+  </section>
+</main>
+<footer>
+  <a href="https://github.com/easyload-app/easyload">Исходный код на GitHub</a>
+  <span>Лицензия GPL-3.0</span>
+</footer>
+<script src="page.js"></script>
+</body>
+</html>

@@ -10,6 +10,7 @@
 - `src/preload/preload.js` — мост `window.easyload`.
 - `src/renderer/` — `index.html`, `styles.css`, `app.js` (перенесено из `ui.html` 2.0).
 - `assets/icon/` — логотип и значки (в сборку идут `icon.png`, `icon.ico`, `icon.icns`).
+- `docs/` — страница скачивания (GitHub Pages): `index.html`, `style.css`, `page.js` (выбор системы). Значки — копии из `assets/icon/`. Тест `test/page.test.js`.
 - `electron-builder.yml`, `build/installer.nsh`, `scripts/ci/`, `.github/workflows/build.yml` — см. «Сборка и выпуск».
 - `test/` — `node --test`. `fake-ytdlp.js` — поддельный yt-dlp для тестов очереди; `real-ytdlp.test.js` идёт, только если есть `python3 -m yt_dlp` и ffmpeg.
 
