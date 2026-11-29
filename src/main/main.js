@@ -13,7 +13,7 @@ const { registerIpc } = require('./ipc');
 
 const DATA = dataDir({ platform: process.platform, env: process.env, home: os.homedir() });
 const PAGE = path.join(__dirname, '..', 'renderer', 'index.html');
-const ICON = path.join(__dirname, '..', '..', 'assets', process.platform === 'win32' ? 'icon.ico' : 'icon.png');
+const ICON = path.join(__dirname, '..', '..', 'assets', 'icon', process.platform === 'win32' ? 'icon.ico' : 'icon.png');
 
 // Служебные файлы Electron держим в подпапке: в самой папке данных лежат settings.json,
 // engine/ и cache/ из 2.0, а Electron создал бы там свою Cache.
